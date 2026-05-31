@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a5568;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: -10%;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(225, 112, 150, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #ffb3c6;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        .btn:hover {
+            background: #ff0a54;
+            transform: scale(1.05);
+        }
+
+        .countdown {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff477e;
+            display: none;
+        }
+
+        .surprise-section {
+            display: none;
+        }
+
+        .tulips {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .message-box {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            color: #5c677d;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-weight: bold;
+            color: #ff477e;
+            font-size: 1.2rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const symbols = ["🌸", "🌷", "💖", "✨", "❤️", "💕"];
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }, 300);
+    </script>
+
+    <div class="container">
+        <div id="start-panel">
+            <h1>✨ A special surprise is loading for you... ✨</h1>
+            <p style="margin-bottom: 25px;">I made this just for you. Click below when you're ready. ❤️</p>
+            <button class="btn" onclick="startCountdown()">Open Your Gift... ❤️</button>
+        </div>
+
+        <div id="countdown" class="countdown">3</div>
+
+        <div id="surprise" class="surprise-section">
+            <div class="tulips">🌷🌷🌷</div>
+            <div id="typewriter" class="message-box"></div>
+            <div id="love-footer" class="footer">Forever Yours. 💖</div>
+        </div>
+    </div>
+
+    <script>
+        const message = "happy birthday babyy first of all i want to say sorry for everything i’ve done to you i know may mga nagawa pa po ako ngayon alam ko pong galit kapa po sakin alam ko pong nag tatampo kapa kaya i’m sorry baby i’m really really sorry po. i hope you have a wonderful day today, if you wanna go out and celebrate with your friends just tell me po ahhh tsaka papayagan po kita uminommm kung mga friends lang po kasamaaa okii??? i hope po baby that we can celebrate your birthday till the end of our lives i want to spend my life with you, i want to celebrate every birthday you have i want to celebrate with you lahat po nga mga mangayayaring maganda sa buhay natin i hope you want to be with me po kasi gusto ko pa po na makasama kang mag celebrate ng mga birthday natin na magkasama tayo ehh i really really hopeeee babyy happy happy birthday baby i’m sorry for being a like this i love you so muchhhh and i miss you so muchhh have a fun day babyy";
+
+        function startCountdown() {
+            document.getElementById('start-panel').style.display = 'none';
+            const countdownEl = document.getElementById('countdown');
+            countdownEl.style.display = 'block';
+            
+            let count = 3;
+            const interval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.innerText = count;
+                } else {
+                    clearInterval(interval);
+                    countdownEl.style.display = 'none';
+                    revealSurprise();
+                }
+            }, 1000);
+        }
+
+        function revealSurprise() {
+            document.getElementById('surprise').style.display = 'block';
+            let i = 0;
+            const speed = 50; // Speed of typewriter effect in milliseconds
+            const typewriterEl = document.getElementById('typewriter');
+
+            function typeWriter() {
+                if (i < message.length) {
+                    typewriterEl.innerHTML += message.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    document.getElementById('love-footer').style.display = 'block';
+                }
+            }
+            typeWriter();
+        }
+    </script>
+</body>
+</html>
